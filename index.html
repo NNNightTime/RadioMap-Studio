@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RadioMap Studio · 无线电地图预测</title>
+<link rel="icon" href="static/logo.svg">
+<link rel="stylesheet" href="static/style.css">
+<script defer src="static/icons.js"></script><script defer src="static/maps.js"></script>
+<script defer src="static/app.js"></script>
+</head>
+<body>
+<header><nav>
+  <div class="brand"><img src="static/logo.svg" alt="">RadioMap <span>Studio</span></div>
+  <div class="pages"><button class="active" id="home"><i data-i="grid"></i>预测工作台</button><button id="records"><i data-i="history"></i>运行记录</button></div>
+  <div class="tools"><button id="guide"><i data-i="book"></i><span>使用说明</span></button><b></b><a aria-label="GitHub 仓库" title="GitHub 仓库" href="https://github.com/NNNightTime/RadioMap-Studio" target="_blank" rel="noopener"><i data-i="github"></i></a></div>
+</nav></header>
+<main>
+  <div class="heading"><h1>无线电地图预测</h1><div class="online" id="status" role="status">正在初始化</div>
+  <div class="menu"><button id="save" class="border" disabled aria-expanded="false"><i data-i="download"></i>导出结果<i data-i="down"></i></button>
+  <div class="drop" hidden><button id="png">地图图片 · PNG</button><button id="csv">预测矩阵 · CSV</button></div></div></div>
+  <div class="layout">
+    <section class="config">
+      <div class="title"><i data-i="settings"></i><h2>预测配置</h2><button id="reset" class="plain" title="恢复默认配置" aria-label="恢复默认配置"><i data-i="reset"></i></button></div>
+      <div class="fields">
+        <div><label for="dataset">数据集</label><div class="select"><i data-i="database"></i><select id="dataset"></select><i data-i="down"></i></div></div>
+        <div><div class="row"><label for="sample">场景样本</label><button id="shuffle" class="link"><i data-i="shuffle"></i>随机</button></div>
+        <div class="step"><button id="prev" aria-label="上一样本"><i data-i="left"></i></button><select id="sample"></select><button id="next" aria-label="下一样本"><i data-i="right"></i></button></div></div>
+        <div><label id="bandLabel">工作频段</label><div id="bands" aria-labelledby="bandLabel"></div></div>
+        <div class="modelField"><label for="model">预测模型</label><div class="select"><i data-i="cube"></i><select id="model"></select><i data-i="down"></i></div>
+        <p id="desc"></p></div>
+      </div>
+      <button id="run" disabled><i data-i="play"></i><span>运行预测</span></button>
+    </section>
+    <section class="panel">
+      <div class="title"><i data-i="layers"></i><h2>输入场景</h2><button class="plain" data-zoom="input" title="放大输入场景" aria-label="放大输入场景"><i data-i="expand"></i></button></div>
+      <div class="map" id="input"><canvas aria-label="输入场景与发射机位置"></canvas></div>
+      <div class="legend"><div class="row"><strong id="inputLabel">相对高程</strong><span id="units">m</span></div><div class="ramp"></div><div class="ticks"></div></div>
+      <div class="foot"><span class="dot"></span>发射机 TX <b id="coords"></b><span class="spacer"></span><span id="size"></span></div>
+    </section>
+    <section class="panel">
+      <div class="title"><i data-i="radio"></i><h2>预测结果</h2><button class="plain" data-zoom="output" title="放大预测结果" aria-label="放大预测结果"><i data-i="expand"></i></button></div>
+      <div class="map" id="output"><canvas aria-label="路径损耗热力图"></canvas><div id="empty">等待运行预测</div></div>
+      <div class="legend"><div class="row"><strong id="outputLabel">路径损耗</strong><span>dB</span></div><div class="ramp"></div><div class="ticks"></div></div>
+      <div class="foot tabs" id="views"><button data-view="pred" class="active">预测图</button><button data-view="ref" disabled>真值图</button><button data-view="err" disabled>绝对误差</button></div>
+    </section>
+  </div>
+  <section class="stats" id="stats"></section>
+  <div class="hint"><i data-i="info"></i><span id="hint"></span></div>
+</main>
+<dialog id="dialog"><div class="title"><h2></h2><button class="plain" aria-label="关闭" id="close"><i data-i="close"></i></button></div><div id="content"></div></dialog>
+<div role="alert" id="toast" hidden></div>
+</body></html>
+
