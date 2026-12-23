@@ -159,6 +159,7 @@ def raster(values, **headers):
 
 def create_app(config=None):
     app = Flask(__name__)
+    app.config["APP_VERSION"] = "0.2.0"
     if config is None:
         path = ROOT / "local.json"
         config = json.loads(path.read_text(encoding="utf-8-sig")) if path.exists() else {}
@@ -180,6 +181,15 @@ def create_app(config=None):
     @app.get("/")
     def index():
         return send_from_directory(ROOT, "index.html")
+
+    @app.get("/api/health")
+    def health():
+        """Return a small liveness payload for local launchers and CI smoke tests."""
+        return jsonify({
+            "status": "ok",
+            "version": app.config["APP_VERSION"],
+            "datasets": len(catalog),
+        })
 
     @app.get("/api/catalog")
     def catalog_view():
