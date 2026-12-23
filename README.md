@@ -11,9 +11,9 @@ RadioMap Studio is a small browser workbench for exploring radio-map inputs, sel
 - CSV and PNG export
 - In-session run history
 - Standalone synthetic urban and terrain demos that work without downloading a dataset or a GPU
-- Local ONNX inference for the compatible RadioUNet and PMNet checkpoints
+- Local ONNX inference when compatible RadioUNet and PMNet graphs are supplied locally
 
-The repository deliberately excludes competition datasets, PyTorch checkpoints and user-local configuration. The included ONNX files are CPU inference artifacts generated from the trusted local checkpoints. They are tracked with Git LFS when available in the development environment.
+The repository deliberately excludes competition datasets, PyTorch checkpoints, ONNX graphs and user-local configuration. Generate compatible local graphs with `export_models.py` or place them in the ignored `weights/` directory. This keeps the public repository small and avoids redistributing data or checkpoints without their source license.
 
 ## Quick start
 
@@ -37,7 +37,7 @@ The app reads paths from `local.json`. Paths are relative to this repository.
 
 Point `lunar` at a directory containing the public challenge layout and both `*_tx_heights.csv` files. The app exposes validation and training splits when their index files exist. It loads heightmaps, TX positions and official bit-packed masks without copying the large arrays into memory.
 
-The two bundled ONNX models expect the normalized four-channel scene used by the local export. RadioUNet uses normalized height, TX one-hot and a band plane. PMNet + K2 additionally uses normalized TX AGL / 4.
+The locally exported ONNX models expect the normalized four-channel scene used by the local export. RadioUNet uses normalized height, TX one-hot and a band plane. PMNet + K2 additionally uses normalized TX AGL / 4.
 
 The API response supplies the original map in float32 bytes and the browser renders it. A GPU is optional because ONNX Runtime CPU is used.
 
