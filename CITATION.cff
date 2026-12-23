@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "RadioMap Studio"
+message: "If this software helps your work, please cite the repository."
+type: software
+authors:
+  - family-names: NightTime
+authors:
+  - family-names: NightTime
+    given-names: NN
+identifiers:
+  - type: url
+    value: "https://github.com/NNNightTime/RadioMap-Studio"
+repository-code: "https://github.com/NNNightTime/RadioMap-Studio"
+license: MIT
+version: 0.2.0
+date-released: 2026-12-23
+abstract: "A local browser workbench for exploring terrain, transmitter locations and radio-map path loss."

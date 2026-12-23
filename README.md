@@ -1,7 +1,9 @@
 # RadioMap Studio
 
-RadioMap Studio is a small browser workbench for exploring radio-map inputs, selecting a transmitter and frequency, running a model, and inspecting the output. The layout follows the workflow in the project sketch.
+[![quality](https://github.com/NNNightTime/RadioMap-Studio/actions/workflows/quality.yml/badge.svg)](https://github.com/NNNightTime/RadioMap-Studio/actions/workflows/quality.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+RadioMap Studio is a small browser workbench for exploring radio-map inputs, selecting a transmitter and frequency, running a model, and inspecting the output. The layout follows the workflow in the project sketch.
 ## What is included
 
 - A responsive Chinese web interface with dataset, sample, band and model controls
@@ -71,3 +73,4 @@ The server accepts API requests only from `localhost` and `127.0.0.1`, rejects c
 ## License
 
 The application code is MIT licensed. Dataset and model licenses remain with their respective sources. Do not redistribute datasets or checkpoints unless their source license permits it.
+
